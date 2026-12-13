@@ -1,0 +1,279 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = "Network Infiltration";
+}
+
+<div id="heistGame"
+     class="heist-game"
+     data-game-id="@Model"
+     data-state-url="@Url.Action("State", "Game", new { id = Model })"
+     data-move-url="@Url.Action("Move", "Game")"
+     data-answer-url="@Url.Action("Answer", "Game")"
+     data-finish-url="@Url.Action("Finish", "Game")">
+
+    <form id="gameToken" hidden>
+        @Html.AntiForgeryToken()
+    </form>
+
+    <!-- GAME HEADER -->
+
+    <header class="heist-header">
+
+        <div>
+            <h1>HEISTNAKU_</h1>
+            <small>NETWORK INFILTRATION SYSTEM</small>
+        </div>
+
+        <span id="connectionStatus"
+              class="connection-status">
+            CONNECTING
+        </span>
+
+    </header>
+
+    <!-- PLAYER STATISTICS -->
+
+    <div class="heist-hud">
+
+        <div class="hud-card">
+            <small>TRACE IN</small>
+            <strong id="timer">--:--</strong>
+        </div>
+
+        <div class="hud-card">
+            <small>FARTHEST DEPTH</small>
+            <strong id="score">000</strong>
+        </div>
+
+        <div class="hud-card">
+            <small>PUZZLES SOLVED</small>
+            <strong id="puzzlesSolved">000</strong>
+        </div>
+
+    </div>
+
+    <!-- MAZE -->
+
+    <div class="maze-container">
+
+        <div class="maze-toolbar">
+            <span>SECURITY NETWORK</span>
+            <span id="coordinates">POSITION: --</span>
+        </div>
+
+        <svg id="network"
+             viewBox="0 0 630 330"
+             aria-label="Generated security maze">
+        </svg>
+
+        <div class="node-legend">
+
+            <span class="legend-green">
+                ● Current
+            </span>
+
+            <span class="legend-normal">
+                ● Normal
+            </span>
+
+            <span class="legend-gold">
+                ● Bonus
+            </span>
+
+            <span class="legend-red">
+                ● Penalty
+            </span>
+
+        </div>
+
+        <!-- PUZZLE OVERLAY -->
+
+
+        <section id="puzzleOverlay"
+                 class="game-overlay"
+                 hidden>
+
+            <div class="overlay-panel puzzle-panel">
+
+                <small id="puzzleTypeLabel">
+                    GOLD NODE // SECURITY CHALLENGE
+                </small>
+
+                <h2>AUTHENTICATION REQUIRED</h2>
+
+                <p id="puzzleInstruction">
+                    Solve the challenge to gain time.
+                </p>
+
+                <h1 id="puzzleQuestion">--</h1>
+
+                <!-- DYNAMIC SYMBOL PUZZLE -->
+
+                <div id="puzzleTiles"
+                     class="puzzle-tiles"
+                     hidden>
+                </div>
+
+                <!-- ANSWER INPUT -->
+
+                <form id="answerForm">
+
+                    <input id="puzzleAnswer"
+                           type="number"
+                           inputmode="numeric"
+                           step="1"
+                           placeholder="Enter answer"
+                           autocomplete="off"
+                           required />
+
+                    <button id="answerButton"
+                            type="submit"
+                            class="heist-button gold-button">
+
+                        SUBMIT ANSWER
+
+                    </button>
+
+                </form>
+
+                <small>
+                    Reward: +10 seconds. One attempt.
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME OVER OVERLAY -->
+
+        <section id="gameOverOverlay"
+                 class="game-overlay"
+                 hidden>
+
+            <div class="overlay-panel gameover-panel">
+
+                <small>SECURITY ALERT // TRACE COMPLETE</small>
+
+                <h1>HEIST FAILED</h1>
+
+                <h2>FINAL SCORE</h2>
+
+                <strong id="finalScore">000</strong>
+
+                <div class="final-statistics">
+
+                    <p>
+                        Bonus nodes:
+                        <span id="finalBonus">0</span>
+                    </p>
+
+                    <p>
+                        Penalty nodes:
+                        <span id="finalPenalty">0</span>
+                    </p>
+
+                    <p>
+                        Puzzles solved:
+                        <span id="finalPuzzles">0</span>
+                    </p>
+
+                </div>
+
+                <p id="saveStatus">Finalizing game...</p>
+
+                <a asp-controller="Game"
+                   asp-action="Index"
+                   class="heist-button">
+
+                    RETURN TO LOBBY
+
+                </a>
+
+                <a asp-controller="History"
+                   asp-action="Details"
+                   asp-route-id="@Model"
+                   class="btn btn-outline-info mt-2">
+
+                    VIEW GAME SNAPSHOT
+
+                </a>
+
+                <a asp-controller="Leaderboard"
+                   asp-action="Index"
+                   class="btn btn-outline-warning mt-2">
+
+                    VIEW LEADERBOARD
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- DIRECTIONAL CONTROLS -->
+
+    <div class="movement-controls">
+
+        <button type="button"
+                data-direction="up"
+                aria-label="Move up">
+            W / ↑
+        </button>
+
+        <div class="movement-row">
+
+            <button type="button"
+                    data-direction="left"
+                    aria-label="Move left">
+                A / ←
+            </button>
+
+            <button type="button"
+                    data-direction="down"
+                    aria-label="Move down">
+                S / ↓
+            </button>
+
+            <button type="button"
+                    data-direction="right"
+                    aria-label="Move right">
+                D / →
+            </button>
+
+        </div>
+
+        <small>Use WASD or arrow keys to navigate.</small>
+
+    </div>
+
+    <!-- SYSTEM LOG -->
+
+    <div class="system-log">
+
+        <div class="log-header">
+
+            <small>SYSTEM LOG</small>
+
+            <button id="syncButton" type="button">
+                SYNC
+            </button>
+
+        </div>
+
+        <div id="logMessages" aria-live="polite"></div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script type="module"
+            src="~/js/game.js"
+            asp-append-version="true">
+    </script>
+}

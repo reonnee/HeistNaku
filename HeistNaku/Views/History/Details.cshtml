@@ -1,0 +1,220 @@
+﻿@model HeistNaku.ViewModels.GameSnapshotViewModel
+
+@{
+    ViewData["Title"] = "Game Snapshot";
+}
+
+<div class="heist-game">
+
+    <header class="heist-header">
+
+        <div>
+            <h1>MISSION REPORT</h1>
+            <small>GAME #@Model.Id</small>
+        </div>
+
+        <span class="legend-red">
+            TRACE COMPLETE
+        </span>
+
+    </header>
+
+    <div class="heist-hud">
+
+        <div class="hud-card">
+
+            <small>FINAL SCORE</small>
+
+            <strong class="legend-green">
+                @Model.Score
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>SURVIVAL TIME</small>
+
+            <strong>
+                @(Model.DurationSeconds.ToString("F1"))s
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>PUZZLES SOLVED</small>
+
+            <strong class="legend-gold">
+                @Model.PuzzlesSolved
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>BONUS NODES</small>
+
+            <strong>
+                @Model.BonusNodesVisited
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>PENALTY NODES</small>
+
+            <strong class="legend-red">
+                @Model.PenaltyNodesVisited
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>TOTAL MOVEMENTS</small>
+
+            <strong>
+                @Math.Max(0, Model.ReplaySteps.Count - 1)
+            </strong>
+
+        </div>
+
+    </div>
+
+    <h3>NETWORK REPLAY</h3>
+
+    @if (Model.ReplaySteps.Count > 0)
+    {
+        <div class="maze-container">
+
+            <svg id="replayNetwork"
+                 viewBox="0 0 630 330"
+                 style="width:100%; display:block;"
+                 aria-label="Player route replay">
+            </svg>
+
+        </div>
+
+        <div id="replaySteps" hidden>
+
+            @foreach (var step in Model.ReplaySteps)
+            {
+                <span data-x="@step.X"
+                      data-y="@step.Y"
+                      data-type="@step.Type">
+                </span>
+            }
+
+        </div>
+
+        <div class="mt-3">
+
+            <input id="replaySlider"
+                   type="range"
+                   min="0"
+                   max="@(Model.ReplaySteps.Count - 1)"
+                   value="0"
+                   class="form-range" />
+
+            <p id="replayProgress">
+                Movement 0
+            </p>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <button id="replayPrevious"
+                    class="btn btn-outline-light">
+
+                Previous
+
+            </button>
+
+            <button id="replayPlay"
+                    class="btn btn-success">
+
+                Play Replay
+
+            </button>
+
+            <button id="replayPause"
+                    class="btn btn-outline-warning">
+
+                Pause
+
+            </button>
+
+            <button id="replayNext"
+                    class="btn btn-outline-light">
+
+                Next
+
+            </button>
+
+            <button id="replayRestart"
+                    class="btn btn-outline-secondary">
+
+                Restart
+
+            </button>
+
+        </div>
+
+        <p class="mt-3 text-secondary">
+
+            Movement replay at a fixed playback speed.
+
+        </p>
+    }
+    else
+    {
+        <p>Replay data is unavailable for this game.</p>
+    }
+
+    <hr />
+
+    <p>
+        Started:
+        @Model.StartedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")
+        UTC
+    </p>
+
+    <p>
+        Finished:
+        @Model.FinishedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")
+        UTC
+    </p>
+
+    <a asp-action="Index"
+       class="btn btn-outline-light">
+
+        BACK TO HISTORY
+
+    </a>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post"
+          class="d-inline"
+          onsubmit="return confirm('Permanently delete this game and its replay?');">
+
+        <button type="submit"
+                class="btn btn-outline-danger">
+
+            DELETE GAME
+
+        </button>
+
+    </form>
+
+</div>
+
+@section Scripts
+{
+    <script src="~/js/replay.js"
+            asp-append-version="true">
+    </script>
+}

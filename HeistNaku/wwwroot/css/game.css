@@ -1,0 +1,833 @@
+﻿
+/* =========================================
+   HEISTNAKU - GAME STYLES
+========================================= */
+
+.heist-game,
+.heist-lobby {
+    --heist-bg: #081218;
+    --heist-panel: #12232c;
+    --heist-green: #4dffa6;
+    --heist-red: #ff5367;
+    --heist-gold: #efbd45;
+    --heist-normal: #849aa8;
+    --heist-text: #d7e3eb;
+    background: var(--heist-bg);
+    color: var(--heist-text);
+    font-family: Consolas, "Courier New", monospace;
+    border: 1px solid #263e4a;
+    border-radius: 10px;
+    padding: 24px;
+    margin: 24px auto;
+    max-width: 1100px;
+}
+
+    .heist-game *,
+    .heist-lobby * {
+        box-sizing: border-box;
+    }
+
+    .heist-game [hidden] {
+        display: none !important;
+    }
+
+
+/* =========================================
+   LOBBY
+========================================= */
+
+.heist-lobby {
+    min-height: 550px;
+    text-align: center;
+    padding: 45px 24px;
+}
+
+    .heist-lobby h1 {
+        font-size: clamp(38px, 7vw, 65px);
+        color: var(--heist-green);
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+.heist-subtitle {
+    color: var(--heist-normal);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.heist-lobby > p {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.mission-brief {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 24px;
+    background: var(--heist-panel);
+    border: 1px solid #344c59;
+    border-radius: 6px;
+    text-align: left;
+}
+
+    .mission-brief h3 {
+        color: var(--heist-green);
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.heist-button {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--heist-green);
+    color: #081218;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+    .heist-button:hover {
+        opacity: 0.8;
+        color: #081218;
+    }
+
+    .heist-button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+
+/* =========================================
+   GAME HEADER
+========================================= */
+
+.heist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+    .heist-header h1 {
+        font-size: 26px;
+        margin: 0;
+        color: var(--heist-green);
+        letter-spacing: 3px;
+    }
+
+    .heist-header small {
+        color: var(--heist-normal);
+        font-size: 11px;
+    }
+
+.connection-status {
+    color: var(--heist-green);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   PLAYER HUD
+========================================= */
+
+.heist-hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hud-card {
+    background: var(--heist-panel);
+    border: 1px solid #263e4a;
+    border-radius: 5px;
+    padding: 16px;
+    text-align: center;
+}
+
+    .hud-card small {
+        display: block;
+        color: var(--heist-normal);
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .hud-card strong {
+        display: block;
+        margin-top: 6px;
+        font-size: clamp(20px, 4vw, 34px);
+        font-variant-numeric: tabular-nums;
+    }
+
+#timer {
+    color: var(--heist-gold);
+}
+
+#score {
+    color: var(--heist-green);
+}
+
+#timer.timer-danger {
+    color: var(--heist-red);
+}
+
+
+/* =========================================
+   MAZE CONTAINER
+========================================= */
+
+.maze-container {
+    position: relative;
+    background: #0b1921;
+    border: 1px solid #344c59;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.maze-toolbar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    font-size: 11px;
+    color: var(--heist-normal);
+    border-bottom: 1px solid #263e4a;
+}
+
+#network {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background-image: linear-gradient( #27414f25 1px, transparent 1px ), linear-gradient( 90deg, #27414f25 1px, transparent 1px );
+    background-size: 22px 22px;
+}
+
+
+/* =========================================
+   SVG CONNECTIONS AND NODES
+========================================= */
+
+.network-edge {
+    stroke: #4f6572;
+    stroke-width: 2;
+}
+
+.available-edge {
+    stroke: var(--heist-green);
+    stroke-width: 3;
+}
+
+.network-node {
+    color: var(--heist-normal);
+}
+
+.node-circle {
+    fill: #142730;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.node-label {
+    fill: currentColor;
+    font-size: 14px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.node-source {
+    color: var(--heist-green);
+}
+
+.node-normal {
+    color: var(--heist-normal);
+}
+
+.node-bonus {
+    color: var(--heist-gold);
+}
+
+.node-penalty {
+    color: var(--heist-red);
+}
+
+.node-visited {
+    color: #456b60;
+}
+
+.node-current {
+    color: var(--heist-green);
+}
+
+    .node-current .node-circle {
+        fill: #1a5139;
+        stroke-width: 3;
+    }
+
+.player-ring {
+    fill: none;
+    stroke: var(--heist-green);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+}
+
+.node-available {
+    cursor: pointer;
+}
+
+    .node-available:hover .node-circle {
+        stroke-width: 4;
+        fill: #264453;
+    }
+
+.column-label {
+    fill: #6f8998;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   LEGEND
+========================================= */
+
+.node-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.legend-green {
+    color: var(--heist-green);
+}
+
+.legend-normal {
+    color: var(--heist-normal);
+}
+
+.legend-gold {
+    color: var(--heist-gold);
+}
+
+.legend-red {
+    color: var(--heist-red);
+}
+
+
+/* =========================================
+   MOVEMENT CONTROLS
+========================================= */
+
+.movement-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 20px 0;
+}
+
+.movement-row {
+    display: flex;
+    gap: 6px;
+}
+
+.movement-controls button {
+    width: 65px;
+    height: 42px;
+    border: 1px solid #4f6572;
+    border-radius: 4px;
+    background: var(--heist-panel);
+    color: var(--heist-text);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+    .movement-controls button:hover {
+        border-color: var(--heist-green);
+        color: var(--heist-green);
+    }
+
+    .movement-controls button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+.movement-controls small {
+    margin-top: 8px;
+    color: var(--heist-normal);
+}
+
+
+/* =========================================
+   PUZZLE AND GAME OVER OVERLAYS
+========================================= */
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #02090deb;
+    padding: 15px;
+    overflow: auto;
+}
+
+.overlay-panel {
+    width: 100%;
+    max-width: 440px;
+    max-height: 100%;
+    overflow: auto;
+    text-align: center;
+    padding: 24px;
+    border: 1px solid;
+    border-radius: 6px;
+    background: #101e26;
+}
+
+.puzzle-panel {
+    border-color: var(--heist-gold);
+}
+
+    .puzzle-panel h2,
+    .puzzle-panel small {
+        color: var(--heist-gold);
+    }
+
+    .puzzle-panel h2 {
+        font-size: 20px;
+        margin: 12px 0;
+    }
+
+#puzzleQuestion {
+    font-size: 36px;
+    margin: 20px 0;
+    color: var(--heist-gold);
+}
+
+#answerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#puzzleAnswer {
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    font: inherit;
+    color: var(--heist-text);
+    background: #081218;
+    border: 1px solid #4f6572;
+    border-radius: 4px;
+}
+
+.gold-button {
+    background: var(--heist-gold);
+}
+
+
+/* =========================================
+   GAME OVER
+========================================= */
+
+.gameover-panel {
+    border-color: var(--heist-red);
+}
+
+    .gameover-panel h1 {
+        color: var(--heist-red);
+        font-size: 30px;
+        margin-top: 12px;
+    }
+
+    .gameover-panel h2 {
+        color: var(--heist-normal);
+        font-size: 14px;
+    }
+
+#finalScore {
+    display: block;
+    color: var(--heist-green);
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+.final-statistics {
+    margin: 15px 0;
+}
+
+    .final-statistics p {
+        margin: 5px 0;
+    }
+
+#saveStatus {
+    font-size: 11px;
+    color: var(--heist-normal);
+}
+
+
+/* =========================================
+   SYSTEM LOG
+========================================= */
+
+.system-log {
+    background: var(--heist-panel);
+    border: 1px solid #263e4a;
+    border-radius: 5px;
+    padding: 14px;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--heist-normal);
+    margin-bottom: 10px;
+}
+
+#syncButton {
+    background: transparent;
+    color: var(--heist-normal);
+    border: 1px solid #4f6572;
+    padding: 3px 10px;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+#logMessages {
+    height: 115px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.log-info {
+    color: var(--heist-normal);
+}
+
+.log-success {
+    color: var(--heist-green);
+}
+
+.log-warning {
+    color: var(--heist-gold);
+}
+
+.log-danger {
+    color: var(--heist-red);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .heist-game {
+        padding: 12px;
+    }
+
+    .heist-hud {
+        gap: 5px;
+    }
+
+    .hud-card {
+        padding: 10px 5px;
+    }
+
+        .hud-card small {
+            font-size: 9px;
+        }
+
+    .maze-container {
+        min-height: 300px;
+    }
+
+    .overlay-panel {
+        padding: 15px;
+    }
+}
+
+
+/* =========================================
+   GLOBAL LEADERBOARD
+========================================= */
+
+.leaderboard-description {
+    color: var(--heist-normal);
+    margin-bottom: 25px;
+}
+
+.empty-leaderboard {
+    padding: 50px 20px;
+    text-align: center;
+    background: var(--heist-panel);
+    border: 1px solid #344c59;
+    border-radius: 6px;
+}
+
+    .empty-leaderboard h3 {
+        color: var(--heist-normal);
+    }
+
+
+/* TOP THREE PODIUM */
+
+.leaderboard-podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 40px auto;
+    max-width: 650px;
+}
+
+.podium-player {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.podium-rank {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.podium-name {
+    margin-top: 10px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.podium-score {
+    font-size: 36px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.podium-player small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.podium-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    border: 1px solid currentColor;
+    border-radius: 6px 6px 0 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.podium-place-1 {
+    color: #efbd45;
+}
+
+    .podium-place-1 .podium-block {
+        height: 125px;
+        background: #efbd4520;
+    }
+
+.podium-place-2 {
+    color: #b5c5d0;
+}
+
+    .podium-place-2 .podium-block {
+        height: 90px;
+        background: #b5c5d020;
+    }
+
+.podium-place-3 {
+    color: #ca9168;
+}
+
+    .podium-place-3 .podium-block {
+        height: 65px;
+        background: #ca916820;
+    }
+
+
+/* LEADERBOARD TABLE */
+
+.leaderboard-table {
+    margin-top: 20px;
+    --bs-table-bg: #12232c;
+    --bs-table-color: #d7e3eb;
+    --bs-table-border-color: #344c59;
+}
+
+    .leaderboard-table th {
+        color: var(--heist-normal);
+        font-size: 12px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        padding: 15px;
+    }
+
+    .leaderboard-table td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    .leaderboard-table tbody tr:hover td {
+        background-color: #1b303a;
+    }
+
+.rank-column {
+    font-weight: bold;
+    width: 80px;
+}
+
+.rank-gold {
+    color: #efbd45;
+}
+
+.rank-silver {
+    color: #b5c5d0;
+}
+
+.rank-bronze {
+    color: #ca9168;
+}
+
+.current-player-row td {
+    background-color: #17382f !important;
+    border-top: 1px solid #4dffa660;
+    border-bottom: 1px solid #4dffa660;
+}
+
+.you-label {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 6px;
+    background: #4dffa625;
+    color: #4dffa6;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.leaderboard-note {
+    font-size: 12px;
+    color: var(--heist-normal);
+}
+
+
+/* RESPONSIVE LEADERBOARD */
+
+@media (max-width: 600px) {
+
+    .leaderboard-podium {
+        gap: 6px;
+    }
+
+    .podium-name {
+        font-size: 11px;
+    }
+
+    .podium-score {
+        font-size: 26px;
+    }
+
+    .leaderboard-table td,
+    .leaderboard-table th {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+/* =========================================
+   ADDITIONAL PUZZLE TYPES
+========================================= */
+
+#puzzleTypeLabel {
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+
+#puzzleInstruction {
+    color: var(--heist-text);
+    font-size: 13px;
+}
+
+#puzzleQuestion {
+    font-size: clamp(22px, 4vw, 32px);
+    overflow-wrap: anywhere;
+    margin: 14px 0;
+}
+
+
+/* ODD SYMBOL PUZZLE */
+
+.puzzle-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    max-width: 260px;
+    margin: 12px auto;
+}
+
+.puzzle-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 5px;
+    background: #12232c;
+    color: var(--heist-gold);
+    border: 1px solid #344c59;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+    .puzzle-tile strong {
+        font-size: 26px;
+        line-height: 1;
+    }
+
+    .puzzle-tile small {
+        margin-top: 4px;
+        font-size: 10px;
+        color: var(--heist-normal);
+    }
+
+    .puzzle-tile:hover {
+        border-color: var(--heist-gold);
+        background: #26332c;
+    }
+
+    .puzzle-tile.selected {
+        background: #efbd4525;
+        border-color: var(--heist-gold);
+        box-shadow: 0 0 10px #efbd4530;
+    }
+
+#puzzleAnswer:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

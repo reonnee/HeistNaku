@@ -1,0 +1,185 @@
+﻿@model HeistNaku.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Player Profile";
+}
+
+<div class="heist-game">
+
+    <header class="heist-header">
+
+        <div>
+            <h1>HACKER PROFILE</h1>
+            <small>PERSONAL TERMINAL</small>
+        </div>
+
+    </header>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <h2 class="legend-green">
+
+        @(string.IsNullOrWhiteSpace(Model.DisplayName)
+            ? "Anonymous Hacker"
+            : Model.DisplayName)
+
+    </h2>
+
+    <p>@Model.Email</p>
+
+    <!-- PLAYER STATISTICS -->
+
+    <div class="heist-hud">
+
+        <div class="hud-card">
+
+            <small>PERSONAL BEST</small>
+
+            <strong class="legend-green">
+                @Model.BestScore
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>COMPLETED GAMES</small>
+
+            <strong>@Model.TotalGames</strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>PUZZLES SOLVED</small>
+
+            <strong class="legend-gold">
+                @Model.TotalPuzzlesSolved
+            </strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>BONUS NODES VISITED</small>
+
+            <strong>@Model.TotalBonusNodes</strong>
+
+        </div>
+
+        <div class="hud-card">
+
+            <small>PENALTY NODES VISITED</small>
+
+            <strong class="legend-red">
+                @Model.TotalPenaltyNodes
+            </strong>
+
+        </div>
+
+    </div>
+
+    <a asp-controller="History"
+       asp-action="Index"
+       class="heist-button">
+
+        VIEW GAME HISTORY
+
+    </a>
+
+    <hr />
+
+    <!-- UPDATE USERNAME -->
+
+    <h3>EDIT PROFILE</h3>
+
+    <form asp-action="Edit"
+          method="post"
+          style="max-width:450px;">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger">
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="DisplayName"
+                   class="form-label">
+            </label>
+
+            <input asp-for="DisplayName"
+                   class="form-control"
+                   maxlength="30"
+                   placeholder="Enter username" />
+
+            <span asp-validation-for="DisplayName"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+        <button type="submit"
+                class="heist-button">
+
+            SAVE CHANGES
+
+        </button>
+
+    </form>
+
+    <hr />
+
+    <!-- ACCOUNT MANAGEMENT -->
+
+    <h3>ACCOUNT SETTINGS</h3>
+
+    <p>
+        Manage your email address, password,
+        and authentication settings.
+    </p>
+
+    <a asp-area="Identity"
+       asp-page="/Account/Manage/Index"
+       class="btn btn-outline-light">
+
+        MANAGE ACCOUNT
+
+    </a>
+
+    <hr />
+
+    <!-- DELETE ACCOUNT -->
+
+    <div class="border border-danger rounded p-3">
+
+        <h3 class="legend-red">
+            DANGER ZONE
+        </h3>
+
+        <p>
+            Deleting your account will permanently
+            remove your profile, game history,
+            saved replays, and leaderboard records.
+        </p>
+
+        <a asp-area="Identity"
+           asp-page="/Account/Manage/DeletePersonalData"
+           class="btn btn-danger">
+
+            DELETE ACCOUNT
+
+        </a>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

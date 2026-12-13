@@ -1,0 +1,267 @@
+﻿@model List<HeistNaku.ViewModels.LeaderboardEntry>
+
+@{
+    ViewData["Title"] = "Global Leaderboard";
+}
+
+<div class="heist-game">
+
+    <!-- HEADER -->
+
+    <header class="heist-header">
+
+        <div>
+            <h1>MOST WANTED_</h1>
+
+            <small>
+                GLOBAL INFILTRATION RANKINGS
+            </small>
+        </div>
+
+        <span class="legend-green">
+            ● LIVE RECORDS
+        </span>
+
+    </header>
+
+    <p class="leaderboard-description">
+
+        The most successful hackers ranked
+        according to their farthest network depth.
+
+    </p>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-leaderboard">
+
+            <h3>NO RECORDS FOUND</h3>
+
+            <p>
+                Complete a heist to become the first
+                hacker on the leaderboard.
+            </p>
+
+            <a asp-controller="Game"
+               asp-action="Index"
+               class="heist-button">
+
+                INITIATE HEIST
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <!-- SUMMARY STATISTICS -->
+
+        <div class="heist-hud">
+
+            <div class="hud-card">
+
+                <small>RANKED HACKERS SHOWN</small>
+
+                <strong>@Model.Count</strong>
+
+            </div>
+
+            <div class="hud-card">
+
+                <small>HIGHEST SCORE</small>
+
+                <strong class="legend-green">
+                    @Model[0].BestScore
+                </strong>
+
+            </div>
+
+            <div class="hud-card">
+
+                <small>RECORDED HEISTS SHOWN</small>
+
+                <strong>
+                    @Model.Sum(p => p.TotalGames)
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- TOP THREE PODIUM -->
+        @if (Model.Count >= 3)
+        {
+            <div class="leaderboard-podium">
+
+                @foreach (int position in new[] { 1, 0, 2 })
+                {
+                    var player = Model[position];
+
+                    <div class="podium-player podium-place-@(position + 1)">
+
+                        <div class="podium-rank">
+                            #@player.Rank
+                        </div>
+
+                        <div class="podium-name">
+                            @player.PlayerName
+                        </div>
+
+                        <div class="podium-score">
+                            @player.BestScore
+                        </div>
+
+                        <small>NETWORK DEPTH</small>
+
+                        <div class="podium-block">
+
+                            @if (position == 0)
+                            {
+                                <span>★</span>
+                            }
+                            else
+                            {
+                                <span>#@player.Rank</span>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+        <!-- LEADERBOARD TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table table-dark leaderboard-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Rank</th>
+
+                        <th>Hacker</th>
+
+                        <th>Best Depth</th>
+
+                        <th>Completed Games</th>
+
+                        <th>Puzzles Solved</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var player in Model)
+                    {
+                        <tr class="@(player.IsCurrentPlayer ? "current-player-row" : "")">
+
+                            <td class="rank-column">
+
+                                @if (player.Rank == 1)
+                                {
+                                    <span class="rank-gold">
+                                        #@player.Rank
+                                    </span>
+                                }
+                                else if (player.Rank == 2)
+                                {
+                                    <span class="rank-silver">
+                                        #@player.Rank
+                                    </span>
+                                }
+                                else if (player.Rank == 3)
+                                {
+                                    <span class="rank-bronze">
+                                        #@player.Rank
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span>
+                                        #@player.Rank
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @player.PlayerName
+
+                                @if (player.IsCurrentPlayer)
+                                {
+                                    <span class="you-label">
+                                        YOU
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td class="legend-green fw-bold">
+
+                                @player.BestScore
+
+                            </td>
+
+                            <td>@player.TotalGames</td>
+
+                            <td>@player.TotalPuzzlesSolved</td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="leaderboard-note">
+
+            Rankings are based on each player's
+            highest completed game score.
+
+            Only the top 100 players are displayed.
+
+        </p>
+    }
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+
+        <a asp-controller="Game"
+           asp-action="Index"
+           class="heist-button">
+
+            BEAT THE HIGH SCORE
+
+        </a>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Profile"
+               asp-action="Index"
+               class="btn btn-outline-light">
+
+                MY PROFILE
+
+            </a>
+
+            <a asp-controller="History"
+               asp-action="Index"
+               class="btn btn-outline-light">
+
+                GAME HISTORY
+
+            </a>
+        }
+
+    </div>
+
+</div>

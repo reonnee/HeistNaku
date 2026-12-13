@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "HeistNaku";
+}
+
+<div class="heist-lobby">
+
+    <div class="heist-subtitle">
+        CLASSIFIED OPERATION // 001
+    </div>
+
+    <h1>HEISTNAKU<span>_</span></h1>
+
+    <p>
+        Infiltrate the bank's security network.
+        Bypass security nodes.
+        Reach the destination before time runs out.
+    </p>
+
+    <div class="mission-brief">
+
+        <h3>MISSION BRIEFING</h3>
+
+        <p>Starting time: 30 seconds</p>
+
+        <p>
+            <span class="legend-gold">GOLD NODE</span>
+            — Solve a puzzle to gain 10 seconds.
+        </p>
+
+        <p>
+            <span class="legend-red">RED NODE</span>
+            — Lose 5 seconds.
+        </p>
+
+        <p>
+            Navigate using WASD or the arrow keys.
+        </p>
+
+        <p>
+            Follow the network connections.
+            Not all adjacent nodes are accessible.
+        </p>
+
+    </div>
+
+    <form asp-controller="Game"
+          asp-action="Start"
+          method="post">
+
+        <button class="heist-button" type="submit">
+            INITIATE HEIST
+        </button>
+
+    </form>
+
+    <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
+
+        <a asp-controller="Leaderboard"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            GLOBAL LEADERBOARD
+
+        </a>
+
+        <a asp-controller="History"
+           asp-action="Index"
+           class="btn btn-outline-light">
+
+            GAME HISTORY
+
+        </a>
+
+    </div>
+
+</div>
