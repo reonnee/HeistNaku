@@ -8,7 +8,7 @@ namespace HeistNaku.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            return RedirectToAction("Index", "Game");
         }
 
         public IActionResult Privacy()

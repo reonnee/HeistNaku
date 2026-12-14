@@ -120,7 +120,7 @@
 }
 
     .heist-header h1 {
-        font-size: 26px;
+        font-size: clamp(24px, 4vw, 34px);
         margin: 0;
         color: var(--heist-green);
         letter-spacing: 3px;
@@ -830,4 +830,302 @@
 #puzzleAnswer:disabled {
     opacity: 0.4;
     cursor: not-allowed;
+}
+
+
+/* =========================================
+   INFILTRATION HISTORY
+========================================= */
+
+.history-page {
+    padding: 30px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+    .history-header h1 {
+        font-size: clamp(24px, 4vw, 34px);
+        margin: 0;
+        color: var(--heist-green);
+        letter-spacing: 3px;
+    }
+
+    .history-header small {
+        color: var(--heist-normal);
+        font-size: 11px;
+    }
+
+    .history-header p {
+        color: var(--heist-normal);
+        margin: 0;
+    }
+
+    .history-header .heist-button {
+        white-space: nowrap;
+    }
+
+
+/* =========================================
+   HISTORY SUMMARY
+========================================= */
+
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.history-stat {
+    background: var(--heist-panel);
+    border: 1px solid #263e4a;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+    .history-stat small {
+        display: block;
+        color: var(--heist-normal);
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .history-stat strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 30px;
+        font-variant-numeric: tabular-nums;
+    }
+
+
+/* =========================================
+   HISTORY TABLE
+========================================= */
+
+.history-table-wrapper {
+    border: 1px solid #263e4a;
+    border-radius: 6px;
+}
+
+.history-table {
+    margin: 0;
+    --bs-table-bg: #12232c;
+    --bs-table-color: #d7e3eb;
+    --bs-table-border-color: #263e4a;
+}
+
+    .history-table thead th {
+        background: #0d1b23;
+        color: var(--heist-normal);
+        padding: 16px 12px;
+        font-size: 11px;
+        font-weight: normal;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .history-table tbody td {
+        padding: 16px 12px;
+        vertical-align: middle;
+        font-size: 13px;
+        white-space: nowrap;
+        transition: background 0.15s ease;
+    }
+
+    .history-table tbody tr:hover td {
+        background: #1b303a;
+    }
+
+    .history-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .history-table .history-game-id {
+        color: var(--heist-text);
+        font-weight: bold;
+    }
+
+    .history-table .history-date {
+        color: var(--heist-normal);
+        font-size: 12px;
+    }
+
+    .history-table .history-score {
+        color: var(--heist-green);
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .history-table .legend-gold {
+        color: var(--heist-gold);
+    }
+
+    .history-table .legend-red {
+        color: var(--heist-red);
+    }
+
+
+/* =========================================
+   GAME STATUS
+========================================= */
+
+.history-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.status-completed {
+    color: #a9bdc9;
+    background: #849aa810;
+    border-color: #849aa840;
+}
+
+.status-active {
+    color: var(--heist-green);
+    background: #4dffa610;
+    border-color: #4dffa640;
+}
+
+
+/* =========================================
+   HISTORY ACTIONS
+========================================= */
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .history-actions form {
+        margin: 0;
+    }
+
+.history-action {
+    display: inline-block;
+    padding: 7px 10px;
+    background: transparent;
+    border: 1px solid #344c59;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.snapshot-action {
+    color: var(--heist-text);
+}
+
+    .snapshot-action:hover {
+        color: var(--heist-green);
+        border-color: var(--heist-green);
+        background: #4dffa610;
+    }
+
+.delete-action {
+    color: var(--heist-red);
+    border-color: #ff536750;
+}
+
+    .delete-action:hover {
+        color: var(--heist-red);
+        border-color: var(--heist-red);
+        background: #ff536715;
+    }
+
+.resume-action {
+    color: var(--heist-green);
+    border-color: #4dffa650;
+}
+
+    .resume-action:hover {
+        color: var(--heist-green);
+        background: #4dffa615;
+        border-color: var(--heist-green);
+    }
+
+
+/* =========================================
+   EMPTY STATE AND FOOTER
+========================================= */
+
+.history-empty {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--heist-panel);
+    border: 1px solid #263e4a;
+    border-radius: 6px;
+}
+
+    .history-empty h3 {
+        color: var(--heist-normal);
+        font-size: 18px;
+    }
+
+    .history-empty p {
+        color: var(--heist-normal);
+        margin: 15px 0 24px;
+    }
+
+.history-footer {
+    margin-top: 16px;
+    color: var(--heist-normal);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE HISTORY
+========================================= */
+
+@media (max-width: 768px) {
+
+    .history-page {
+        padding: 16px;
+    }
+
+    .history-header {
+        align-items: flex-start;
+    }
+
+    .history-summary {
+        gap: 8px;
+    }
+
+    .history-stat {
+        padding: 12px;
+    }
+
+        .history-stat small {
+            font-size: 9px;
+        }
+
+        .history-stat strong {
+            font-size: 24px;
+        }
+}
+
+@media (max-width: 480px) {
+
+    .history-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .history-header .heist-button {
+        width: 100%;
+        text-align: center;
+    }
 }

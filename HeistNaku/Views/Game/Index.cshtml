@@ -13,7 +13,7 @@
     <p>
         Infiltrate the bank's security network.
         Bypass security nodes.
-        Reach the destination before time runs out.
+        Go as far as you can before time runs out.
     </p>
 
     <div class="mission-brief">
@@ -43,15 +43,40 @@
 
     </div>
 
-    <form asp-controller="Game"
-          asp-action="Start"
-          method="post">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form asp-controller="Game"
+              asp-action="Start"
+              method="post">
 
-        <button class="heist-button" type="submit">
-            INITIATE HEIST
-        </button>
+            <button class="heist-button" type="submit">
+                INITIATE HEIST
+            </button>
 
-    </form>
+        </form>
+    }
+    else
+    {
+        <a asp-area="Identity"
+           asp-page="/Account/Login"
+           asp-route-returnUrl="/Game"
+           class="heist-button">
+
+            LOGIN TO INITIATE HEIST
+
+        </a>
+
+        <p class="mt-3">
+            Don't have an account?
+
+            <a asp-area="Identity"
+               asp-page="/Account/Register">
+
+                Register
+
+            </a>
+        </p>
+    }
 
     <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
 
@@ -60,16 +85,18 @@
            class="btn btn-outline-warning">
 
             GLOBAL LEADERBOARD
-
         </a>
 
-        <a asp-controller="History"
-           asp-action="Index"
-           class="btn btn-outline-light">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="History"
+               asp-action="Index"
+               class="btn btn-outline-light">
 
-            GAME HISTORY
+                GAME HISTORY
 
-        </a>
+            </a>
+        }
 
     </div>
 

@@ -1,31 +1,485 @@
-html {
-  font-size: 14px;
+
+/* =========================================
+   HEISTNAKU - GLOBAL WEBSITE STYLES
+========================================= */
+
+
+/* =========================================
+   COLOR VARIABLES
+========================================= */
+
+:root {
+    --site-bg: #081218;
+    --site-panel: #12232c;
+    --site-green: #4dffa6;
+    --site-red: #ff5367;
+    --site-gold: #efbd45;
+    --site-muted: #849aa8;
+    --site-text: #d7e3eb;
+    --site-border: #263e4a;
 }
 
-@media (min-width: 768px) {
-  html {
+
+/* =========================================
+   GLOBAL LAYOUT
+========================================= */
+
+html {
+    min-height: 100%;
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    color-scheme: dark;
 }
 
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--site-bg);
+    color: var(--site-text);
+    font-family: Consolas, "Courier New", monospace;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.site-main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 0 40px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+    color: var(--site-green);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+    a:hover {
+        color: #8affc4;
+    }
+
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+    background: var(--site-green);
+    color: var(--site-bg);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--site-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #344c59;
+    border-radius: 5px;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--site-green);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+.form-control,
+.form-select {
+    background-color: var(--site-panel);
+    color: var(--site-text);
+    border-color: var(--site-border);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: var(--site-panel);
+        color: var(--site-text);
+        border-color: var(--site-green);
+        box-shadow: 0 0 0 3px #4dffa620;
+    }
+
+    .form-control::placeholder {
+        color: var(--site-muted);
+    }
+
+
+/* =========================================
+   BOOTSTRAP PRIMARY BUTTONS
+========================================= */
+
+.btn-primary {
+    --bs-btn-color: #081218;
+    --bs-btn-bg: #4dffa6;
+    --bs-btn-border-color: #4dffa6;
+    --bs-btn-hover-color: #081218;
+    --bs-btn-hover-bg: #36df8e;
+    --bs-btn-hover-border-color: #36df8e;
+    --bs-btn-active-color: #081218;
+    --bs-btn-active-bg: #2ac77c;
+    --bs-btn-active-border-color: #2ac77c;
+    --bs-btn-disabled-color: #081218;
+    --bs-btn-disabled-bg: #4dffa6;
+    --bs-btn-disabled-border-color: #4dffa6;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 576px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    .site-main {
+        padding: 12px 0 24px;
+    }
+}
+
+/* =========================================
+   ACCOUNT NAVIGATION
+========================================= */
+
+.account-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.account-greeting {
+    display: block;
+    color: var(--site-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+    .account-greeting strong {
+        color: var(--site-green);
+        font-weight: bold;
+    }
+
+.logout-button {
+    padding: 8px 14px;
+    background: transparent;
+    color: var(--site-red);
+    border: 1px solid #ff536750;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+    .logout-button:hover {
+        background: #ff536715;
+        border-color: var(--site-red);
+    }
+
+.account-nav .auth-link {
+    color: var(--site-text);
+    padding: 10px 16px;
+}
+
+    .account-nav .auth-link:hover {
+        color: var(--site-green);
+    }
+
+.account-nav .register-link {
+    background: var(--site-green);
+    color: var(--site-bg);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+    .account-nav .register-link:hover {
+        background: #36df8e;
+        color: var(--site-bg);
+    }
+
+@media (max-width: 1199.98px) {
+
+    .account-nav {
+        align-items: stretch;
+        padding: 16px 0;
+        border-top: 1px solid var(--site-border);
+    }
+
+    .logout-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   IDENTITY PAGE CONTAINER
+========================================= */
+
+.identity-page {
+    max-width: 1050px;
+    margin: 24px auto;
+    padding: 32px;
+    background: var(--site-bg);
+    border: 1px solid var(--site-border);
+    border-radius: 10px;
+}
+
+    .identity-page h1 {
+        color: var(--site-green);
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .identity-page h2 {
+        color: var(--site-muted);
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .identity-page h3 {
+        color: var(--site-text);
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .identity-page h4 {
+        color: var(--site-muted);
+        font-size: 16px;
+    }
+
+    .identity-page hr {
+        border-color: var(--site-border);
+        margin: 24px 0;
+        opacity: 1;
+    }
+
+
+    /* =========================================
+   ACCOUNT SIDEBAR
+========================================= */
+
+    .identity-page .nav-pills {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+        .identity-page .nav-pills .nav-link {
+            padding: 12px 16px;
+            background: transparent;
+            color: var(--site-muted);
+            border: 1px solid transparent;
+            border-radius: 5px;
+            font-size: 13px;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+            .identity-page .nav-pills .nav-link:hover {
+                background: var(--site-panel);
+                color: var(--site-green);
+            }
+
+            .identity-page .nav-pills .nav-link.active {
+                background: #4dffa610;
+                color: var(--site-green);
+                border-color: #4dffa650;
+            }
+
+
+    /* =========================================
+   ACCOUNT CONTENT
+========================================= */
+
+    .identity-page .row > .col-md-9 {
+        min-width: 0;
+    }
+
+    .identity-page .col-md-9 > .row > .col-md-6 {
+        width: 100%;
+        max-width: 560px;
+    }
+
+    .identity-page p {
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .identity-page a:not(.btn):not(.nav-link),
+    .identity-page .btn-link {
+        color: var(--site-green);
+    }
+
+        .identity-page a:not(.btn):not(.nav-link):hover,
+        .identity-page .btn-link:hover {
+            color: #8affc4;
+        }
+
+
+    /* =========================================
+   FORM CONTROLS
+========================================= */
+
+    .identity-page .form-control {
+        background: var(--site-panel);
+        color: var(--site-text);
+        border-color: var(--site-border);
+    }
+
+        .identity-page .form-control:focus {
+            border-color: var(--site-green);
+            box-shadow: 0 0 0 3px #4dffa615;
+        }
+
+        .identity-page .form-control:disabled,
+        .identity-page .form-control[readonly] {
+            background: #0d1b23;
+            color: var(--site-muted);
+            opacity: 1;
+        }
+
+    /* Floating input labels */
+
+    .identity-page .form-floating > label {
+        color: var(--site-muted);
+        background: transparent;
+    }
+
+    .identity-page .form-floating > label::after {
+        background-color: transparent !important;
+    }
+
+    .identity-page .form-floating > .form-control:focus ~ label {
+        color: var(--site-green);
+    }
+
+    .identity-page .form-check-input:checked {
+        background-color: var(--site-green);
+        border-color: var(--site-green);
+    }
+
+    .identity-page .text-danger {
+        color: var(--site-red) !important;
+    }
+
+
+    /* =========================================
+   ACCOUNT BUTTONS
+========================================= */
+
+    .identity-page .btn {
+        padding: 12px 20px;
+        font-family: inherit;
+        font-size: 14px;
+        border-radius: 5px;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .identity-page .btn-primary {
+        font-weight: bold;
+    }
+
+    .identity-page .btn-danger {
+        background: #ff536710;
+        color: var(--site-red);
+        border-color: #ff536780;
+    }
+
+        .identity-page .btn-danger:hover {
+            background: var(--site-red);
+            color: var(--site-bg);
+            border-color: var(--site-red);
+        }
+
+    .identity-page #download-data {
+        margin-bottom: 12px;
+    }
+
+
+    /* =========================================
+   ACCOUNT NOTIFICATIONS
+========================================= */
+
+    .identity-page .alert-warning {
+        background: #efbd4515;
+        color: var(--site-gold);
+        border: 1px solid #efbd4550;
+    }
+
+    .identity-page .alert-danger {
+        background: #ff536715;
+        color: var(--site-red);
+        border: 1px solid #ff536750;
+    }
+
+    .identity-page .alert-success {
+        background: #4dffa615;
+        color: var(--site-green);
+        border: 1px solid #4dffa650;
+    }
+
+
+/* =========================================
+   RESPONSIVE IDENTITY PAGES
+========================================= */
+
+@media (max-width: 768px) {
+
+    .identity-page {
+        padding: 20px;
+        margin: 12px auto;
+    }
+
+        .identity-page h1 {
+            font-size: 24px;
+        }
+
+        .identity-page h2 {
+            font-size: 16px;
+        }
+
+        .identity-page .nav-pills {
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--site-border);
+        }
+}
+
+@media (max-width: 480px) {
+
+    .identity-page {
+        padding: 16px;
+    }
+
+        .identity-page .btn {
+            max-width: 100%;
+            white-space: normal;
+        }
 }
