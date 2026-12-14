@@ -1,48 +1,137 @@
 ﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+/* =========================================
+   HEISTNAKU - SHARED LAYOUT STYLES
+========================================= */
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+    background: #0c1920;
+    border-bottom: 1px solid var(--site-border);
 }
 
-a {
-  color: #0077cc;
+.heist-navbar {
+    min-height: 70px;
+    padding: 12px 0;
 }
 
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.nav-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+
+/* =========================================
+   BRAND
+========================================= */
+
+.heist-brand {
+    color: var(--site-green);
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    margin-right: 32px;
 }
 
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+    .heist-brand:hover {
+        color: #8affc4;
+    }
+
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+    .main-nav .nav-link {
+        color: var(--site-muted);
+        font-size: 14px;
+        padding: 10px 14px;
+        border-radius: 4px;
+        white-space: nowrap;
+        transition: color 0.15s ease, background 0.15s ease;
+    }
+
+        .main-nav .nav-link:hover {
+            color: var(--site-green);
+            background: #4dffa610;
+        }
+
+.navbar-toggler {
+    border-color: var(--site-border);
 }
 
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    position: static;
+    width: 100%;
+    padding: 20px 0;
+    background: #0c1920;
+    border-top: 1px solid var(--site-border);
+    color: var(--site-muted);
+    font-size: 12px;
 }
 
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.site-footer a {
+    color: var(--site-muted);
+}
+
+    .site-footer a:hover {
+        color: var(--site-green);
+    }
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1199.98px) {
+
+    .main-nav {
+        align-items: stretch;
+        padding: 12px 0;
+    }
+
+        .main-nav .nav-link {
+            padding: 12px;
+        }
+}
+
+@media (max-width: 576px) {
+
+    .nav-container {
+        padding: 0 16px;
+    }
+
+    .heist-brand {
+        font-size: 20px;
+        margin-right: 8px;
+    }
+
+    .footer-content {
+        justify-content: center;
+        text-align: center;
+    }
 }

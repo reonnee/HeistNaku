@@ -2,16 +2,39 @@
 
 @{
     ViewData["Title"] = "Game History";
+
+    var totalRecords = Model.Count;
+
+    var bestScore = Model.Count > 0 ? Model.Max(g => g.Score) : 0;
+
+    var completedGames = Model.Count(g => g.IsOver);
 }
 
-<div class="heist-game">
+<div class="heist-game history-page">
 
-    <h1 class="legend-green">
-        INFILTRATION HISTORY
-    </h1>
+    <!-- PAGE HEADER -->
 
-    <p>Review your previous heist attempts.</p>
+    <div class="history-header">
 
+        <div>
+            <h1>INFILTRATION HISTORY_</h1>
+
+            <p>Review your previous heist attempts.</p>
+
+        </div>
+
+        <a asp-controller="Game"
+           asp-action="Index"
+           class="heist-button">
+
+            + NEW HEIST
+
+        </a>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
     @if (TempData["Success"] != null)
     {
         <div class="alert alert-success">
@@ -26,23 +49,53 @@
         </div>
     }
 
-    <a asp-controller="Game"
-       asp-action="Index"
-       class="heist-button mb-4">
 
-        NEW HEIST
+    <!-- HISTORY SUMMARY -->
 
-    </a>
+    <div class="history-summary">
 
+        <div class="history-stat">
+            <small>TOTAL RECORDS</small>
+            <strong>@totalRecords</strong>
+        </div>
+
+        <div class="history-stat">
+            <small>BEST RECORDED SCORE</small>
+            <strong class="legend-green">@bestScore</strong>
+        </div>
+
+        <div class="history-stat">
+            <small>COMPLETED</small>
+            <strong>@completedGames</strong>
+        </div>
+
+    </div>
+
+
+    <!-- GAME RECORDS -->
     @if (Model.Count == 0)
     {
-        <p>No game records yet.</p>
+        <div class="history-empty">
+
+            <h3>NO RECORDS FOUND</h3>
+
+            <p>Your completed and active heists will appear here.</p>
+
+            <a asp-controller="Game"
+               asp-action="Index"
+               class="heist-button">
+
+                START YOUR FIRST HEIST
+
+            </a>
+
+        </div>
     }
     else
     {
-        <div class="table-responsive">
+        <div class="table-responsive history-table-wrapper">
 
-            <table class="table table-dark table-hover">
+            <table class="table history-table">
 
                 <thead>
                     <tr>
@@ -63,76 +116,89 @@
                     {
                         <tr>
 
-                            <td>#@game.Id</td>
+                            <td class="history-game-id">
+                                #@game.Id
+                            </td>
 
-                            <td>
+                            <td class="history-date">
                                 @game.StartedAtUtc.ToString(
                                     "MMM dd, yyyy HH:mm")
                             </td>
 
-                            <td class="legend-green">
+                            <td class="history-score">
                                 @game.Score
                             </td>
 
-                            <td>@game.BonusNodesVisited</td>
+                            <td class="legend-gold">
+                                @game.BonusNodesVisited
+                            </td>
 
-                            <td>@game.PenaltyNodesVisited</td>
-
-                            <td>@game.PuzzlesSolved</td>
+                            <td class="legend-red">
+                                @game.PenaltyNodesVisited
+                            </td>
 
                             <td>
+                                @game.PuzzlesSolved
+                            </td>
+
+                            <td>
+
                                 @if (game.IsOver)
                                 {
-                                    <span class="legend-red">
+                                    <span class="history-status status-completed">
                                         Completed
                                     </span>
                                 }
                                 else
                                 {
-                                    <span class="legend-green">
+                                    <span class="history-status status-active">
                                         Active
                                     </span>
                                 }
+
                             </td>
 
                             <td>
 
-                                @if (game.IsOver)
-                                {
-                                    <a asp-action="Details"
-                                       asp-route-id="@game.Id"
-                                       class="btn btn-sm btn-outline-info">
+                                <div class="history-actions">
 
-                                        Snapshot
+                                    @if (game.IsOver)
+                                    {
+                                        <a asp-action="Details"
+                                           asp-route-id="@game.Id"
+                                           class="history-action snapshot-action">
 
-                                    </a>
+                                            Snapshot
 
-                                    <form asp-action="Delete"
-                                          asp-route-id="@game.Id"
-                                          method="post"
-                                          class="d-inline"
-                                          onsubmit="return confirm('Permanently delete this game record?');">
+                                        </a>
 
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger">
+                                        <form asp-action="Delete"
+                                              asp-route-id="@game.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Permanently delete this game record?');">
 
-                                            Delete
+                                            <button type="submit"
+                                                    class="history-action delete-action">
 
-                                        </button>
+                                                Delete
 
-                                    </form>
-                                }
-                                else
-                                {
-                                    <a asp-controller="Game"
-                                       asp-action="Play"
-                                       asp-route-id="@game.Id"
-                                       class="btn btn-sm btn-outline-success">
+                                            </button>
 
-                                        Resume
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Game"
+                                           asp-action="Play"
+                                           asp-route-id="@game.Id"
+                                           class="history-action resume-action">
 
-                                    </a>
-                                }
+                                            Resume
+
+                                        </a>
+                                    }
+
+                                </div>
 
                             </td>
 
@@ -143,6 +209,10 @@
 
             </table>
 
+        </div>
+
+        <div class="history-footer">
+            Showing @totalRecords game record(s)
         </div>
     }
 

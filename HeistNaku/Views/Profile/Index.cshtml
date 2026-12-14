@@ -9,7 +9,7 @@
     <header class="heist-header">
 
         <div>
-            <h1>HACKER PROFILE</h1>
+            <h1>HACKER PROFILE_</h1>
             <small>PERSONAL TERMINAL</small>
         </div>
 
@@ -155,29 +155,26 @@
 
     <!-- DELETE ACCOUNT -->
 
-    <div class="border border-danger rounded p-3">
+    <h3 class="legend-red">
+        DANGER ZONE
+    </h3>
 
-        <h3 class="legend-red">
-            DANGER ZONE
-        </h3>
+    <p>
+        Deleting your account will permanently
+        remove your profile, game history,
+        saved replays, and leaderboard records.
+    </p>
 
-        <p>
-            Deleting your account will permanently
-            remove your profile, game history,
-            saved replays, and leaderboard records.
-        </p>
+    <a asp-area="Identity"
+        asp-page="/Account/Manage/DeletePersonalData"
+        class="btn btn-danger">
 
-        <a asp-area="Identity"
-           asp-page="/Account/Manage/DeletePersonalData"
-           class="btn btn-danger">
+        DELETE ACCOUNT
 
-            DELETE ACCOUNT
-
-        </a>
-
-    </div>
+    </a>
 
 </div>
+
 
 @section Scripts
 {

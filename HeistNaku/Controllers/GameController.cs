@@ -30,6 +30,7 @@ public class GameController : Controller
     // GAME LOBBY
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();

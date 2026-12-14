@@ -4,19 +4,23 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-<ul class="navbar-nav">
+<ul class="navbar-nav account-nav">
 
     @if (SignInManager.IsSignedIn(User))
     {
+        var user = await UserManager.GetUserAsync(User);
+
+        var username = string.IsNullOrWhiteSpace(user?.DisplayName)
+            ? "Player"
+            : user.DisplayName;
+
         <li class="nav-item">
 
-            <a class="nav-link text-dark"
-               asp-area="Identity"
-               asp-page="/Account/Manage/Index">
+            <span class="account-greeting">
 
-                Hello @User.Identity?.Name!
+                Hello, <strong>@username</strong>
 
-            </a>
+            </span>
 
         </li>
 
@@ -28,7 +32,7 @@
                   method="post">
 
                 <button type="submit"
-                        class="nav-link btn btn-link text-dark">
+                        class="logout-button">
 
                     Logout
 
@@ -42,11 +46,11 @@
     {
         <li class="nav-item">
 
-            <a class="nav-link text-dark"
+            <a class="nav-link auth-link"
                asp-area="Identity"
-               asp-page="/Account/Register">
+               asp-page="/Account/Login">
 
-                Register
+                Login
 
             </a>
 
@@ -54,11 +58,11 @@
 
         <li class="nav-item">
 
-            <a class="nav-link text-dark"
+            <a class="nav-link register-link"
                asp-area="Identity"
-               asp-page="/Account/Login">
+               asp-page="/Account/Register">
 
-                Login
+                Register
 
             </a>
 
