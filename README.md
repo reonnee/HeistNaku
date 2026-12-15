@@ -1,38 +1,50 @@
 # HeistNaku
 
-Timed heist game built with ASP.NET Core (.NET 10), EF Core and SQL Server.
+HeistNaku is a timed heist game. You play as a hacker infiltrating a bank's security network. Move through a maze of connected nodes, go as far as you can, and beat the clock before the security trace catches you.
 
-## Setup in VS Code (Windows)
+## How to Play
 
-1. Install the .NET 10 SDK.
-2. Install SQL Server Express LocalDB.
-3. Install the **C# Dev Kit** extension in VS Code.
-4. Open a terminal in the folder that contains `HeistNaku.slnx` and run:
+1. Register or log in.
+2. Click **Initiate Heist** in the lobby.
+3. You start with **30 seconds**. Move through the network before time runs out.
+4. Your score is the **farthest column** you reach, so going deeper means a higher score.
+5. When time runs out, the game ends and your run is saved.
 
-```
-dotnet tool install --global dotnet-ef
-cd HeistNaku
-dotnet restore
-dotnet ef database update
-dotnet dev-certs https --trust
-dotnet run --launch-profile https
-```
+## Controls
 
-5. Open the `https://localhost:...` address shown in the terminal.
+| Action | Keys |
+|---|---|
+| Move up | `W` or `↑` |
+| Move down | `S` or `↓` |
+| Move left | `A` or `←` |
+| Move right | `D` or `→` |
 
-If `dotnet-ef` is already installed, the first command reports that. Continue with the next one.
+You can also use the on-screen buttons or click a connected node. Not every neighboring node is reachable, so follow the lines between nodes.
 
-## Group workflow
+## Nodes
 
-```
-git checkout main
-git pull
-git checkout -b feature/your-feature-name
-# make changes, then check that it builds
-dotnet build HeistNaku
-git add .
-git commit -m "Describe your change"
-git push -u origin feature/your-feature-name
-```
+| Node | Effect |
+|---|---|
+| Green | Your current position |
+| Normal | No effect |
+| Gold (bonus) | Triggers a puzzle. A correct answer gives **+10 seconds** |
+| Red (penalty) | Costs **5 seconds** |
 
-Then open a Pull Request on GitHub and ask a groupmate to review it.
+Gold and red nodes only trigger once. Red nodes appear more often the deeper you go.
+
+## Puzzles
+
+You get **one attempt** per puzzle. A puzzle type is picked at random each time.
+
+- **Math:** solve a simple addition, subtraction or multiplication.
+- **Sequence:** find the next number in a pattern.
+- **Memory:** a 4-digit code is shown for 2 seconds. Enter it from memory.
+- **Odd Symbol:** find the one different symbol in a 3 × 3 grid, select it, then submit.
+
+## Other Features
+
+- **Leaderboard:** see the top players ranked by best score.
+- **History:** review all your past runs.
+- **Replay:** view the path you took in a finished run.
+- **Profile:** see your statistics and change your username.
+- **Delete:** remove a finished game record or your whole account.
