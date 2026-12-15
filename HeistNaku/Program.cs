@@ -42,6 +42,8 @@ builder.Services.AddScoped<IPuzzle, MemoryPuzzle>();
 
 builder.Services.AddScoped<IPuzzle, OddSymbolPuzzle>();
 
+builder.Services.AddScoped<IPuzzle, SequencePuzzle>();
+
 var app = builder.Build();
 
 // HTTP request pipeline

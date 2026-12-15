@@ -9,6 +9,12 @@ public class NetworkGenerator : INetworkGenerator
     private const int ChunkWidth = 4;
     private const int MinimumBonusDetour = 3;
 
+    // Difficulty: red nodes become more common the deeper the player goes.
+    private const int BasePenaltyChance = 15;
+    private const int PenaltyIncreasePerChunk = 2;
+    private const int MaximumPenaltyChance = 30;
+    private const int BonusChance = 20;
+
     private static readonly (int X, int Y)[] Directions =
     {
         (0, -1), // Up
@@ -291,6 +297,12 @@ public class NetworkGenerator : INetworkGenerator
             return false;
         }
 
+        int chunkIndex = startX / ChunkWidth;
+
+        int penaltyChance = Math.Min(
+            BasePenaltyChance + chunkIndex * PenaltyIncreasePerChunk,
+            MaximumPenaltyChance);
+
         foreach (var node in nodes)
         {
             if (node.Id == entry.Id ||
@@ -302,12 +314,12 @@ public class NetworkGenerator : INetworkGenerator
 
             int roll = Random.Shared.Next(100);
 
-            if (roll < 15)
+            if (roll < penaltyChance)
             {
                 node.Type = NodeType.Penalty;
             }
             else if (
-                roll < 35 &&
+                roll < penaltyChance + BonusChance &&
                 routeDistances[node.Id] >= 2)
             {
                 node.Type = NodeType.Bonus;
@@ -328,8 +340,6 @@ public class NetworkGenerator : INetworkGenerator
 
         // Every second chunk has a mandatory
         // penalty node at its exit.
-
-        int chunkIndex = startX / ChunkWidth;
 
         if (chunkIndex % 2 == 1)
         {
